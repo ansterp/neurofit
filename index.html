@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>NEUROFIT</title>
+  <meta name="claude:search" content="Aplicación de entrenamiento cognitivo diario en español con 60 ejercicios de memoria, lógica, atención, cálculo, lenguaje, creatividad y flexibilidad. Incluye una evaluación de dificultad creciente con nivel por capacidad, demostraciones animadas de cada ejercicio, adaptación por edad, consejos de bienestar, estadísticas e informes semanales. Interfaz oscura con acento violeta, tipo gimnasio cerebral o juegos de agilidad mental.">
+  <meta name="description" content="NEUROFIT — tu gimnasio cerebral: entrenamiento cognitivo diario, adaptativo y con seguimiento a largo plazo.">
+  <meta name="theme-color" content="#5B4BDB">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>
+    // Aplica el tema antes de pintar para evitar parpadeo
+    (function () {
+      try {
+        var t = localStorage.getItem('nf-theme') || 'auto';
+        var dark = t === 'dark' || (t === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        if (localStorage.getItem('nf-text') === 'large') document.documentElement.dataset.text = 'large';
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <div id="app">
+    <div class="boot">
+      <div class="boot-logo">NEUROFIT</div>
+      <div class="boot-sub">Cargando…</div>
+    </div>
+  </div>
+  <div id="toasts" aria-live="polite"></div>
+  <div id="modal-root"></div>
+  <noscript>NEUROFIT necesita JavaScript para funcionar.</noscript>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
